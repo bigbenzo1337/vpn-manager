@@ -1,0 +1,39 @@
+{
+  "name": "vpn-manager-service",
+  "version": "1.0.0",
+  "description": "VPN Manager Service - Centralized management for multiple VPN servers",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "setup": "node scripts/setup-database.js",
+    "create-admin": "node scripts/create-admin-key.js",
+    "migrate": "knex migrate:latest",
+    "migrate:rollback": "knex migrate:rollback",
+    "seed": "knex seed:run"
+  },
+  "dependencies": {
+    "fastify": "^4.24.3",
+    "@fastify/cors": "^8.4.0",
+    "@fastify/helmet": "^11.1.1",
+    "@fastify/rate-limit": "^8.0.1",
+    "knex": "^3.0.1",
+    "pg": "^8.11.3",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.0",
+    "uuid": "^9.0.1",
+    "pino": "^8.16.2",
+    "pino-pretty": "^10.2.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "vpn",
+    "manager",
+    "microservice",
+    "load-balancing"
+  ],
+  "author": "B4W Team",
+  "license": "MIT"
+}
